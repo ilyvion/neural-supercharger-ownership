@@ -2,6 +2,12 @@
 
 This is a simple mod that does a single thing — allows you to assign ownership to Neural Superchargers just like you would a bed.
 
+Once a supercharger has an owner, only that pawn will use it, and the owner's name is shown on it like on an owned bed. If they are not assigned to anyone, they function as in vanilla, i.e. anyone can use them for the purpose configured.
+
+Pawns of modded humanlike races (such as Humanoid Alien Races races) can own superchargers too.
+
+Requires the Ideology DLC and [Harmony](https://steamcommunity.com/workshop/filedetails/?id=2009463077).
+
 ## License
 
 Licensed under either of
