@@ -12,7 +12,7 @@ internal sealed class OwnershipCompInjectorTests
         {
             defName = "NeuralSuperchargerOwnership_TestRace",
             race = new RaceProperties { intelligence = intelligence },
-            comps = comps!,
+            comps = comps,
         };
 
     private static int OwnershipCompCount(ThingDef def) =>

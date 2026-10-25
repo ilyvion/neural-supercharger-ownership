@@ -41,6 +41,36 @@ internal sealed class AssignableToPawnTests
     }
 
     [Test]
+    public static void CandidatesAreTheFreeColonistsSortedByName()
+    {
+        using var scene = new SuperchargerScene(Find.CurrentMap);
+        var supercharger = scene.MakeSupercharger();
+        foreach (var name in new[] { "Zed", "Ann", "Mo" })
+        {
+            scene.MakeColonist().Name = new NameSingle(name);
+        }
+
+        var candidates = supercharger.AssignedOwnership().AssigningCandidates.ToList();
+
+        var expected = scene.Map.mapPawns.FreeColonists.OrderBy(p => p.LabelShort).ToList();
+        Expect.AreEqual(expected.Count, candidates.Count);
+        for (var i = 0; i < expected.Count; i++)
+        {
+            Expect.ReferencesAreEqual(expected[i], candidates[i], $"Candidate {i} is out of order");
+        }
+    }
+
+    [Test]
+    public static void UnspawnedSuperchargerHasNoCandidates()
+    {
+        using var scene = new SuperchargerScene(Find.CurrentMap);
+        var supercharger = scene.MakeSupercharger(spawn: false);
+        _ = scene.MakeColonist();
+
+        Expect.IsEmpty(supercharger.AssignedOwnership().AssigningCandidates.ToList());
+    }
+
+    [Test]
     public static void AssigningAnUnownedSuperchargerOwnsIt()
     {
         using var scene = new SuperchargerScene(Find.CurrentMap);
@@ -163,7 +193,7 @@ internal sealed class AssignableToPawnTests
         using var scene = new SuperchargerScene(Find.CurrentMap);
         var supercharger = scene.MakeSupercharger();
 
-        Expect.IsFalse(supercharger.AssignedOwnership().CanSetUninstallAssignedPawn(null!));
+        Expect.IsFalse(supercharger.AssignedOwnership().CanSetUninstallAssignedPawn(null));
     }
 
     [Test]

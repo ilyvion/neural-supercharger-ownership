@@ -41,6 +41,11 @@ internal sealed class CompAssignableToPawn_NeuralSupercharger : CompAssignableTo
         }
     }
 
+    // Sorted by name like a bed's candidates, since some mods' assign-owner dialogs show
+    // candidates in the order given here.
+    public override IEnumerable<Pawn> AssigningCandidates =>
+        base.AssigningCandidates.OrderBy(p => p.LabelShort);
+
     protected override string GetAssignmentGizmoDesc() =>
         "NeuralSuperchargerOwnership.CommandBedSetOwnerDesc".Translate(
             FactionDefOf.PlayerColony.pawnSingular
