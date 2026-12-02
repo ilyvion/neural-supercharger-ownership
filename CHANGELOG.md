@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Neural superchargers added by other mods (such as Biotech for Gravship's floor neural supercharger) can now be assigned an owner too.
+
 ### Changed
 
 - The mod now asks to be loaded after the RimWorld Core in the mod list.
@@ -14,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - With mods that replace the assign owner window (such as Dubs Mint Menus), a neural supercharger's list of colonists to assign is now sorted alphabetically, the same as for beds.
+- Colonists no longer stand frozen in place while the log fills with errors when a neural supercharger from another mod (such as Biotech for Gravship's floor neural supercharger) is set to auto-use.
 
 ## [0.4.1] - 2026-10-17
 

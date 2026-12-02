@@ -103,4 +103,21 @@ internal sealed class JobFailOnOwnershipTests
         Expect.IsTrue(IsSupercharged(owner), $"{owner} didn't get supercharged");
         Expect.IsFalse(IsCharged(supercharger), "The supercharger wasn't used");
     }
+
+    [Test]
+    public static IEnumerator PawnOrderedToUseASuperchargerWithoutTheOwnershipCompGetsSupercharged()
+    {
+        using var scene = new SuperchargerScene(Find.CurrentMap);
+        var supercharger = scene.MakeSupercharger(
+            autoUseMode: CompNeuralSupercharger.AutoUseMode.NoAutoUse,
+            withOwnership: false
+        );
+        var pawn = scene.MakeColonist(supercharger.InteractionCell);
+
+        OrderSupercharge(pawn, supercharger);
+        yield return SuperchargerScene.TickUntil(() => IsSupercharged(pawn), 1000);
+
+        Expect.IsTrue(IsSupercharged(pawn), $"{pawn} didn't get supercharged");
+        Expect.IsFalse(IsCharged(supercharger), "The supercharger wasn't used");
+    }
 }

@@ -29,6 +29,16 @@ internal sealed class FloatMenuOptionsTests
     }
 
     [Test]
+    public static void AnyoneIsOfferedASuperchargerWithoutTheOwnershipComp()
+    {
+        using var scene = new SuperchargerScene(Find.CurrentMap);
+        var supercharger = scene.MakeSupercharger(withOwnership: false);
+        var pawn = scene.MakeColonist();
+
+        ExpectOnlyOption(Options(supercharger, pawn), JobString(supercharger), disabled: false);
+    }
+
+    [Test]
     public static void OwnerIsOfferedTheirSupercharger()
     {
         using var scene = new SuperchargerScene(Find.CurrentMap);

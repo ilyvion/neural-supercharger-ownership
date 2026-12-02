@@ -1,0 +1,21 @@
+<TestPlan>
+    <name>BiotechForGravship</name>
+    <jobs>
+        <li>
+            <!-- Runs the whole suite, so the Biotech for Gravship fixtures run alongside every
+                 other test with that mod loaded. -->
+            <name>Biotech for Gravship</name>
+            <commandLineArgs>--test</commandLineArgs>
+            <loadWithMods>
+                <li>brrainz.harmony</li>
+                <li>ludeon.rimworld</li>
+                <li>ludeon.rimworld.ideology</li>
+                <li>ludeon.rimworld.biotech</li>
+                <li>ludeon.rimworld.odyssey</li>
+                <li>als.biotechgravship</li>
+                <li>ilyvion.neuralsuperchargerownership</li>
+            </loadWithMods>
+            <timeOut>900</timeOut>
+        </li>
+    </jobs>
+</TestPlan>

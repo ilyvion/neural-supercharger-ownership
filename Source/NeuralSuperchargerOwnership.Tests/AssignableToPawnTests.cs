@@ -45,9 +45,11 @@ internal sealed class AssignableToPawnTests
     {
         using var scene = new SuperchargerScene(Find.CurrentMap);
         var supercharger = scene.MakeSupercharger();
+        // A NameTriple, since vanilla pawn generation may later pick these pawns as a new pawn's
+        // parent, and it crashes on a parent whose name isn't a NameTriple.
         foreach (var name in new[] { "Zed", "Ann", "Mo" })
         {
-            scene.MakeColonist().Name = new NameSingle(name);
+            scene.MakeColonist().Name = new NameTriple(name, name, "Test");
         }
 
         var candidates = supercharger.AssignedOwnership().AssigningCandidates.ToList();

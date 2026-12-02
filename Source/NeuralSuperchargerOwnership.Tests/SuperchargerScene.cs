@@ -17,27 +17,39 @@ internal sealed class SuperchargerScene : IDisposable
     {
         Map = map;
         timeSpeed = Find.TickManager.CurTimeSpeed;
-        Expect.IsEmpty(
-            map.listerThings.ThingsOfDef(ThingDefOf.NeuralSupercharger),
+        Expect.None(
+            map.listerThings.AllThings,
+            thing => thing.def.HasComp<CompNeuralSupercharger>(),
             "An earlier test leaked a neural supercharger onto the map"
         );
         ExpectNoColonistOwnsASupercharger("An earlier test left a colonist owning a supercharger");
     }
 
-    // Charge is set directly, so the supercharger needs no power.
+    // Charge is set directly, so the supercharger needs no power. Without ownership, the supercharger
+    // lacks the ownership comp, like one whose def never got it. The def defaults to the vanilla
+    // supercharger.
     internal Building MakeSupercharger(
         bool spawn = true,
         bool charged = true,
         CompNeuralSupercharger.AutoUseMode autoUseMode =
-            CompNeuralSupercharger.AutoUseMode.AutoUseForEveryone
+            CompNeuralSupercharger.AutoUseMode.AutoUseForEveryone,
+        bool withOwnership = true,
+        ThingDef? def = null
     )
     {
-        var building = (Building)ThingMaker.MakeThing(ThingDefOf.NeuralSupercharger);
+        var building = (Building)ThingMaker.MakeThing(def ?? ThingDefOf.NeuralSupercharger);
         building.SetFaction(Faction.OfPlayer);
         Expect.IsNotNull(
             building.AssignedOwnership(),
             "The neural supercharger has no CompAssignableToPawn_NeuralSupercharger"
         );
+        if (!withOwnership)
+        {
+            _ = building.AllComps.Remove(building.AssignedOwnership());
+            // GetComp may otherwise keep finding the removed comp through its by-type cache.
+            building.compsByType = null;
+            Expect.IsNull(building.AssignedOwnership(), "The ownership comp wasn't removed");
+        }
 
         var compSupercharger = building.GetComp<CompNeuralSupercharger>();
         compSupercharger.autoUseMode = autoUseMode;
@@ -48,7 +60,7 @@ internal sealed class SuperchargerScene : IDisposable
 
         if (spawn)
         {
-            // Superchargers are 1x3 with their interaction cell in front, so lining them up 3 cells
+            // Superchargers are at most 1x3 with their interaction cell in front, so lining them up 3 cells
             // apart, away from the starting colonists at the map's center, keeps them clear of
             // each other and of everything else.
             var cell = new IntVec3(15 + (3 * superchargers.Count), 0, 15);
