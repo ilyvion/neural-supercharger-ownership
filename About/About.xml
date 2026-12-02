@@ -23,6 +23,7 @@
         </li>
     </modDependencies>
     <loadAfter>
+        <li>ludeon.rimworld</li>
         <li>brrainz.harmony</li>
         <li>ludeon.rimworld.ideology</li>
     </loadAfter>

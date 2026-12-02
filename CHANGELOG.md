@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The mod now asks to be loaded after the RimWorld Core in the mod list.
+
 ### Fixed
 
 - With mods that replace the assign owner window (such as Dubs Mint Menus), a neural supercharger's list of colonists to assign is now sorted alphabetically, the same as for beds.
